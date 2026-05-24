@@ -1,0 +1,54 @@
+package com.edupath.analytics.ml;
+
+public final class LinearRegression {
+    private final double[] weights;
+    private double bias;
+
+    public LinearRegression(int featureCount) {
+        this.weights = new double[featureCount];
+    }
+
+    public void fit(double[][] x, double[] y, int epochs, double learningRate, double l2) {
+        int rows = x.length;
+
+        for (int epoch = 0; epoch < epochs; epoch++) {
+            double[] gradient = new double[weights.length];
+            double biasGradient = 0.0;
+
+            for (int row = 0; row < rows; row++) {
+                double prediction = predict(x[row]);
+                double error = prediction - y[row];
+                biasGradient += error;
+                for (int col = 0; col < weights.length; col++) {
+                    gradient[col] += error * x[row][col];
+                }
+            }
+
+            for (int col = 0; col < weights.length; col++) {
+                double regularization = l2 * weights[col];
+                weights[col] -= learningRate * ((gradient[col] / rows) + regularization);
+            }
+            bias -= learningRate * (biasGradient / rows);
+        }
+    }
+
+    public double predict(double[] features) {
+        double prediction = bias;
+        for (int i = 0; i < weights.length; i++) {
+            prediction += weights[i] * features[i];
+        }
+        return prediction;
+    }
+
+    public double[] predict(double[][] features) {
+        double[] predictions = new double[features.length];
+        for (int i = 0; i < features.length; i++) {
+            predictions[i] = predict(features[i]);
+        }
+        return predictions;
+    }
+
+    public double[] weights() {
+        return weights.clone();
+    }
+}

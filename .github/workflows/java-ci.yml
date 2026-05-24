@@ -1,0 +1,28 @@
+name: Java CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Compile
+        run: mvn -q -DskipTests compile
+
+      - name: Run self-test
+        run: mvn -q test-compile exec:java -Dexec.mainClass=com.edupath.analytics.SelfTest -Dexec.classpathScope=test
+
+      - name: Generate analytics report
+        run: mvn -q exec:java

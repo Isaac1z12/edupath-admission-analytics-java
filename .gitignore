@@ -1,0 +1,13 @@
+# Java / Maven / Eclipse
+target/
+bin/
+.metadata/
+.recommenders/
+
+# Generated analytics outputs
+out/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log
